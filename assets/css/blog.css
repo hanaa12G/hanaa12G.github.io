@@ -62,6 +62,10 @@ div:has(> pre > code) {
     padding: 0 1rem;
 }
 
+pre:has(code) {
+    overflow: scroll;
+}
+
 :not(pre) > code {
     background-color: var(--secondary-dark-bg-color);
     margin-left: 3px;
@@ -104,6 +108,36 @@ a, a:visited, a:hover, a:active, a:link {
 #main_navigation a {
     text-decoration: none;
 }
+
+
+#activity-panel {
+    margin: 0.5rem;
+    overflow-x: auto;
+}
+
+.square-cell {
+    width: 8px;
+    height: 8px;
+    margin: 0;
+
+    background-color: grey;
+}
+
+.square-cell:hover {
+    cursor: pointer;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(calc(371 / 7), 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    grid-auto-flow: column;
+    row-gap: 1px;
+    column-gap: 1px;
+}
+
+
+
 @media print {
 
     :root {
